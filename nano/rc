@@ -1,6 +1,7 @@
 set autoindent
 set linenumbers
 set nowrap
+set positionlog
 set regexp
 set smarthome
 set tabsize 4
