@@ -16,6 +16,7 @@
 
     # Shorthand aliases
     a = add
+    aa = "!git add -A . #"
     b = branch
     c = commit
     co = checkout
@@ -31,6 +32,8 @@
     rs = reset
     rss = reset-submodules
     s = stash
+    st = status
+    sw = switch
     us = unstash
     
 [core]
