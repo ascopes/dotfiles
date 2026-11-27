@@ -1,18 +1,18 @@
 [alias]
     # Clone a repo from GitHub over ssh, e.g. git clone-gh ascopes/dotfiles
-    clone-gh = "!fn() { set -eux; repo=$1; shift; git clone \"git@github.com:${repo}\" \"${@}\"; }; fn"
+    clone-gh = "!fn() { set -ex; repo=$1; shift; git clone \"git@github.com:${repo}\" \"${@}\"; }; fn"
 
     # Reapply the previous commit, and force push it.
-    replace-last-commit = "!fn() { set -eux; git commit -a --amend --date=now --no-edit \"${@}\"; git push --force-with-lease; }; fn"
+    replace-last-commit = "!fn() { set -ex; git commit -a --amend --date=now --no-edit \"${@}\"; git push --force-with-lease; }; fn"
 
     # Reset all submodules back to their previous state.
-    reset-submodules = "!fn() { set -eux; git submodule deinit --all --force; git submodule update --init --recursive \"${@}\"; }; fn"
+    reset-submodules = "!fn() { set -ex; git submodule deinit --all --force; git submodule update --init --recursive \"${@}\"; }; fn"
+
+    # Drop all stashes
+    stash-dropall = "!while git stash drop; do :; done #"
 
     # Shorthand for popping a stash
     unstash = "!git stash pop"
-
-    # Drop all stashes
-    unstash-all = "!while git stash drop; do :; done #"
 
     # Shorthand aliases
     a = add
