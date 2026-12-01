@@ -1,4 +1,7 @@
 [alias]
+    # Show what I did and when on the reflog
+    audit = "reflog --date=iso --oneline --source"
+
     # Clone a repo from GitHub over ssh, e.g. git clone-gh ascopes/dotfiles
     clone-gh = "!fn() { set -ex; repo=$1; shift; git clone \"git@github.com:${repo}\" \"${@}\"; }; fn"
 
@@ -67,4 +70,3 @@
 [user]
     name = Ashley Scopes
     email = 73482956+ascopes@users.noreply.github.com
-
